@@ -1,0 +1,51 @@
+{
+  "name": "prompt-trace",
+  "version": "0.1.0",
+  "description": "Local prompt regression testing CLI and SDK for prompt engineering workflows.",
+  "type": "module",
+  "license": "MIT",
+  "author": "",
+  "keywords": [
+    "llm-evals",
+    "prompt-engineering",
+    "regression-testing",
+    "cli",
+    "typescript"
+  ],
+  "bin": {
+    "prompt-trace": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "examples",
+    "README.md",
+    "README.zh-CN.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "CONTRIBUTING.md",
+    "CODE_OF_CONDUCT.md",
+    "SECURITY.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "cli": "node dist/cli.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.30",
+    "typescript": "^5.8.3",
+    "vitest": "^4.1.8"
+  }
+}

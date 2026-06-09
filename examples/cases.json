@@ -1,0 +1,34 @@
+{
+  "cases": [
+    {
+      "name": "support classifier",
+      "tags": ["billing", "support"],
+      "template": "Classify this ticket: {{ticket}}",
+      "variables": {
+        "ticket": "Refund request after duplicate charge"
+      },
+      "offlineResponse": "{\"category\":\"billing\",\"confidence\":0.91,\"reply\":\"I can help with the duplicate charge.\"}",
+      "expected": {
+        "contains": ["duplicate charge"],
+        "regex": ["billing"],
+        "jsonFields": {
+          "category": "billing"
+        }
+      }
+    },
+    {
+      "name": "launch subject",
+      "tags": ["marketing"],
+      "template": "Write a {{tone}} launch subject for {{product}}",
+      "variables": {
+        "tone": "calm",
+        "product": "Checkout AI"
+      },
+      "offlineResponse": "A calm launch note for Checkout AI",
+      "expected": {
+        "contains": ["Checkout AI"],
+        "regex": ["calm\\s+launch"]
+      }
+    }
+  ]
+}

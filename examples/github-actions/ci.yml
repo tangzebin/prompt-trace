@@ -1,0 +1,23 @@
+name: Prompt Trace
+
+on:
+  pull_request:
+    paths:
+      - "prompts/**/*.json"
+      - ".github/workflows/prompt-trace.yml"
+
+jobs:
+  prompt-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install -g prompt-trace
+      - run: prompt-trace prompts/cases.json --grep critical --junit > prompt-trace.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prompt-trace-junit
+          path: prompt-trace.xml
